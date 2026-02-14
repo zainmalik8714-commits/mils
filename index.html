@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine, Mil? 💖</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, #f5e6d3, #f8d7da);
+        color: #5a3e36;
+        text-align: center;
+    }
+
+    .container {
+        padding: 30px 20px;
+        max-width: 500px;
+        margin: auto;
+    }
+
+    h1 {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2rem;
+        margin-top: 40px;
+    }
+
+    .teddy {
+        font-size: 60px;
+    }
+
+    .memory {
+        background: #fff8f0;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-top: 30px;
+    }
+
+    .memory-date {
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-top: 10px;
+        color: #a0522d;
+    }
+
+    .buttons {
+        margin-top: 40px;
+        position: relative;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .yes-btn {
+        background-color: #6f4e37;
+        color: white;
+    }
+
+    .yes-btn:hover {
+        background-color: #8b5e3c;
+    }
+
+    .no-btn {
+        background-color: #d8a48f;
+        color: white;
+        position: relative;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.6rem;
+        display: none;
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 2rem;
+        }
+        .teddy {
+            font-size: 50px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="teddy">🧸🍫☕</div>
+
+    <h1>Will You Be My Valentine, Mil? 💕</h1>
+
+    <p>From late night chats to warm smiles... you’ve made my world softer and sweeter — just like teddy bears and chocolates.</p>
+
+    <div class="memory">
+        <h2>Our Little Memory</h2>
+        <p>We met online, and somehow it turned into something beautiful.</p>
+        <div class="memory-date">May 3, Friday, 2024</div>
+        <p>Two years of knowing you... and I still smile the same way. ☕💖</p>
+    </div>
+
+    <div class="buttons">
+        <button class="yes-btn" onclick="sayYes()">YES 💖</button>
+        <button class="no-btn" id="noBtn" onclick="playfulNo()">No 🙈</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+        I will always be on your side, even as a friend. What about having a coffee tomorrow at Calicut?
+    </div>
+</div>
+
+<script>
+    function sayYes() {
+        document.getElementById("loveMessage").style.display = "block";
+        document.querySelector(".buttons").style.display = "none";
+    }
+
+    const noMessages = [
+        "Are you sure? 🥺",
+        "Think again! 🍫",
+        "But there’s coffee! ☕",
+        "Teddy will be sad 🧸",
+        "You can't escape that easily 😌",
+        "Try pressing YES instead 💕"
+    ];
+
+    let count = 0;
+
+    function playfulNo() {
+        const btn = document.getElementById("noBtn");
+        btn.innerText = noMessages[count % noMessages.length];
+        count++;
+
+        // Move button randomly (mobile safe)
+        const x = Math.floor(Math.random() * 50) - 25;
+        const y = Math.floor(Math.random() * 50) - 25;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+</script>
+
+</body>
+</html>
